@@ -8,11 +8,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '21' }
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android typescript
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - run: rm -rf android www
+      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 typescript
       - run: mkdir -p www && cp index.html www/ && cp -r css js www/ && cp manifest.json www/ || true
-      - run: npx cap add android || true
+      - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: aljarb-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
