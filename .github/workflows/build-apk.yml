@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - run: rm -rf android www
-      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capacitor-community/printer@6.0.0 @capacitor/assets@3.0.1 typescript || npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capacitor/assets@3.0.1 typescript
-      - run: mkdir -p www assets; cp index-CLEAN-v4.html www/index.html || cp index-CLEAN-v3.html www/index.html || cp index-ONEFILE.html www/index.html || cp index.html www/index.html; cp assets-icon.png assets/icon.png || cp icon.png assets/icon.png || true; cp assets-icon.png assets/splash.png || cp icon.png assets/splash.png || true; cp assets-icon.png www/icon.png || cp icon.png www/icon.png || true
+      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capawesome/capacitor-printer@6.0.0 @capacitor/assets@3.0.1 typescript || npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capacitor/assets@3.0.1 typescript
+      - run: mkdir -p www assets; cp index-CLEAN-v5.html www/index.html || cp index-CLEAN-v4.html www/index.html || cp index-ONEFILE.html www/index.html || cp index.html www/index.html; cp assets-icon.png assets/icon.png || cp icon.png assets/icon.png || true; cp assets-icon.png assets/splash.png || cp icon.png assets/splash.png || true; cp assets-icon.png www/icon.png || cp icon.png www/icon.png || true
       - run: npx cap add android
       - run: npx @capacitor/assets generate --android || true
       - run: npx cap sync android
