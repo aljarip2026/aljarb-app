@@ -2,7 +2,7 @@
 const config = {
   appId: 'com.aljarb.accounting',
   appName: 'الجرب',
-  webDir: '.',
+  webDir: 'www',
   server: { androidScheme: 'https' }
 };
 module.exports = config;
