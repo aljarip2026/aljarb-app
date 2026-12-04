@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - run: npm install @capacitor/core @capacitor/cli @capacitor/android typescript
+      - run: mkdir -p www && cp index.html www/ && cp -r css js www/ && cp manifest.json www/ || true
       - run: npx cap add android || true
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
