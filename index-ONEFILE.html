@@ -36,7 +36,7 @@ label{display:block;font-weight:700;margin:10px 0 4px;font-size:14px}input,selec
 #sidebar .sicon{width:84px;height:84px;border-radius:18px;border:3px solid #ffd700;display:block;margin:8px auto;object-fit:cover}#sidebar h2,#sidebar p{text-align:center}.royal{background:linear-gradient(135deg,#ffd700,#b8860b);color:#000;text-align:center;padding:10px;border-radius:18px;font-weight:800;margin:12px 0}
 #sidebar nav button{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid #ffffff22;color:#fff;padding:13px;font-size:15px}.close{background:#ffffff22;border:0;color:#fff;border-radius:50%;padding:8px 12px}
 .bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1440;border-top:2px solid #ffd700;z-index:20}.bottom button{flex:1;background:none;border:0;color:#fff;padding:10px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom button.on{color:#ffd700}
-.tbl{overflow-x:auto;background:#fff;color:#000;border-radius:12px;margin-top:12px}.tbl table{width:720px;border-collapse:collapse}.tbl th,.tbl td{border:1px solid #ddd;padding:8px;text-align:center;font-size:13px}.tbl th{background:#0a1440;color:#ffd700}
+.tbl{overflow-x:auto;background:#fff;color:#000;border-radius:12px;margin-top:12px}.tbl table{width:100%;border-collapse:collapse}.tbl th,.tbl td{border:1px solid #ddd;padding:8px;text-align:center;font-size:13px}.tbl th{background:#0a1440;color:#ffd700}
 .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:80;padding:12px}.modal.show{display:grid}.mbox{background:#fff;color:#000;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:16px;padding:14px}.mbox button{margin:4px}
 .pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:200px;margin:14px auto}.pattern i{width:54px;height:54px;border-radius:50%;background:#ddd;display:block;border:3px solid #999}
 .lock{position:fixed;z-index:300;inset:0;background:#0a1440;z-index:200;display:none;place-items:center}.lock.show{display:grid}.lockcard{text-align:center}
@@ -77,7 +77,26 @@ function saveTransfer(){let a=+document.getElementById('trAmount').value;if(!a)r
 function delTx(i){if(confirm('حذف الحركة؟')){txs.splice(i,1);save();render();}}
 function addAccount(){let n=document.getElementById('accName').value.trim();if(!n)return alert('اكتب اسم الحساب');accs.push({id:Date.now(),name:n,type:document.getElementById('accType').value,curr:document.getElementById('accCurr').value,open:+document.getElementById('accOpen').value||0});save();render();alert('تم إضافة الحساب ✅');}
 function periodChange(){document.getElementById('customDates').style.display=document.getElementById('stPeriod').value=='custom'?'block':'none';}
-function showStatement(){let acc=+document.getElementById('stAcc').value,curr=document.getElementById('stCurr').value;let list=txs.filter(t=>t.acc==acc&&(curr=='ALL'||t.curr==curr));let bal=0,rows=list.map(t=>{let d=t.type=='in'?+t.amount:0,c=t.type=='out'?+t.amount:0;bal+=d-c;return '<tr><td>'+t.date+'</td><td>'+t.desc+'</td><td>'+(d||'')+'</td><td>'+(c||'')+'</td><td>'+bal+'</td></tr>'}).join('');let html='<div class="tbl"><table><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>'+rows+'</table></div><p style="text-align:center;margin-top:10px">الصافي: '+bal+'</p>';document.getElementById('statementWrap').innerHTML=html;document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.add('show');}
+function showStatement(){
+  let accSel=document.getElementById('stAcc').value;
+  let curr=document.getElementById('stCurr').value;
+  // فلتر متسامح: إذا لم تطابق أي عملية الحساب المختار (بسبب اختلاف المعرف القديم)، اعرض كل العمليات
+  let byAcc=txs.filter(t=>String(t.acc)==String(accSel)||t.accName==accSel||!t.acc);
+  let list=(byAcc.length?byAcc:txs).filter(t=>curr=='ALL'||!t.curr||t.curr==curr);
+  // فلترة الفترة
+  let per=document.getElementById('stPeriod').value;
+  let today=new Date().toISOString().slice(0,10);
+  if(per=='today') list=list.filter(t=>t.date==today);
+  else if(per=='month') list=list.filter(t=>t.date&&t.date.slice(0,7)==today.slice(0,7));
+  else if(per=='year') list=list.filter(t=>t.date&&t.date.slice(0,4)==today.slice(0,4));
+  else if(per=='custom'){let f=document.getElementById('stFrom').value,t2=document.getElementById('stTo').value;if(f)list=list.filter(t=>t.date>=f);if(t2)list=list.filter(t=>t.date<=t2);}
+  let bal=0,rows=list.map(t=>{let d=t.type=='in'?+t.amount:0,c=t.type=='out'?+t.amount:0;bal+=d-c;return '<tr><td>'+(t.date||'')+'</td><td>'+(t.desc||'')+'</td><td>'+(d?d.toLocaleString():'')+'</td><td>'+(c?c.toLocaleString():'')+'</td><td>'+bal.toLocaleString()+'</td></tr>';}).join('');
+  if(!rows) rows='<tr><td colspan="5" style="padding:20px">لا توجد عمليات في هذا الفلتر - جرب: كل العملات / هذه السنة<br>عدد العمليات الكلي: '+txs.length+'</td></tr>';
+  let html='<div class="tbl"><table><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>'+rows+'</table></div><p style="text-align:center;margin-top:10px;font-weight:800">الصافي: '+bal.toLocaleString()+' - عدد العمليات: '+list.length+'</p>';
+  document.getElementById('statementWrap').innerHTML=html;
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('modal').classList.add('show');
+}
 function closeModal(){document.getElementById('modal').classList.remove('show');}
 function cycleTheme(){themeIdx=(themeIdx+1)%themes.length;document.body.style.background=themes[themeIdx][1];}
 function openContact(){document.getElementById('contactSheet').classList.add('show');}function closeContact(){document.getElementById('contactSheet').classList.remove('show');}
@@ -85,8 +104,14 @@ function doContact(k){if(k=='call')location.href='tel:+967784693794';else locati
 async function savePDF(){await printStatement();} 
 async function printStatement(){
   let el=document.getElementById('modalContent');
-  if(!el||!el.innerHTML.trim()) return alert('اعرض الكشف أولا');
-  let html='<html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#0a1440;color:#ffd700}</style></head><body><h2 style="text-align:center">حساباتي - الجرب - كشف حساب</h2>'+el.innerHTML+'</body></html>';
+  if(!el||!el.innerHTML.trim()) return alert('اعرض الكشف أولا - اضغط عرض الكشف');
+  let html='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma;padding:16px}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#0a1440;color:#ffd700}</style></head><body><h2>حساباتي - الجرب - كشف حساب</h2>'+el.innerHTML+'</body></html>';
+  // 1) طباعة أصلية أولا - تفتح ورقة طباعة الهاتف مباشرة (Capawesome Printer)
+  try{
+    let Pr=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Printer;
+    if(Pr&&Pr.print){await Pr.print({content:html});return;}
+  }catch(e){console.log('printer err',e);}
+  // 2) حفظ الملف في ملفات الهاتف
   let savedUri=null;
   try{
     let FS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;
@@ -94,18 +119,16 @@ async function printStatement(){
       let name='kashf-'+new Date().toISOString().slice(0,10)+'-'+Date.now()+'.html';
       let r=await FS.writeFile({path:'Aljarb-App/'+name,data:html,directory:'DOCUMENTS',encoding:'utf8',recursive:true});
       if(r&&r.uri) savedUri=r.uri;
-      alert('تم حفظ الكشف في Documents / Aljarb-App ✅');
     }
   }catch(e){console.log('save err',e);}
-  try{
-    let Pr=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Printer;
-    if(Pr&&Pr.print){await Pr.print({content:html});return;}
-  }catch(e){console.log(e);}
+  // 3) مشاركة الملف - منها اختر طباعة أو حفظ PDF
   if(savedUri){
     try{
       let Sh=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
       if(Sh){await Sh.share({title:'كشف حساب الجرب',url:savedUri,dialogTitle:'اختر: طباعة أو حفظ PDF'});return;}
     }catch(e){console.log(e);}
+    alert('تم حفظ الكشف في: ملفات الهاتف / Documents / Aljarb-App ✅\nافتحه من الملفات واختر طباعة');
+    return;
   }
   let w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(function(){w.print();},500);
 }
