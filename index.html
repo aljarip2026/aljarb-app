@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -21,342 +19,73 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>حساباتي - الجرب</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma;background:#0a1440;color:#fff;padding-bottom:95px}body[data-theme="emerald"]{background:#06281e}body[data-theme="purple"]{background:#2a0a4a}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#0a1440;position:sticky;top:0;z-index:10}.brand{display:flex;gap:8px;align-items:center}.brand-icon{width:48px;height:48px;border-radius:14px;border:2px solid #ffd700}.brand b{font-size:20px}.brand span{font-size:12px;opacity:.8}.menu,.theme-btn{background:#ffffff14;border:1px solid #ffd700;color:#fff;border-radius:12px;padding:10px 12px}.gold-line{height:3px;background:linear-gradient(90deg,#ffd700,#b8860b)}
-.sidebar{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#0a1440;z-index:60;transition:.3s;padding:16px;border-left:4px solid #ffd700}.sidebar.open{right:0}.side-icon{width:90px;height:90px;border-radius:20px;border:3px solid #ffd700;display:block;margin:10px auto}.sidebar h2,.sidebar p{text-align:center}.royal{background:linear-gradient(135deg,#ffd700,#b8860b);color:#000;text-align:center;padding:10px;border-radius:20px;font-weight:800}.sidebar nav button{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid #ffffff22;color:#fff;padding:14px;font-size:16px}.close{background:#ffffff22;border:0;color:#fff;border-radius:50%;padding:8px 12px}
-main{padding:14px}.hero{background:linear-gradient(180deg,#12215e,#0a1440);border:2px solid #ffd70088;border-radius:24px;padding:16px}.live{background:#2ecc71;padding:6px 12px;border-radius:20px;font-size:13px}.stack{display:flex;flex-direction:column;gap:8px;margin:14px 0}.stack-card{background:#ffffff22;border-radius:16px;padding:12px;text-align:center}.gold-card{background:#8a8a8a;border-bottom:4px solid #ffd700}.row2{display:flex;gap:10px}.row2>*{flex:1}.white{background:#fff;color:#000;border:0;border-radius:14px;padding:14px;font-weight:800}.outline{background:transparent;color:#fff;border:1px solid #fff;border-radius:14px;padding:14px}
-.card2{background:#0f1f5c;border:1px solid #ffd70055;border-radius:22px;padding:16px}.seg2{display:flex;gap:10px}.seg2 button{flex:1;padding:14px;border-radius:14px;border:1px solid #ffd700;background:transparent;color:#fff}.seg2 button.on{background:#ffd700;color:#000}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #ffffff33;background:#00000033;color:#fff;margin:6px 0 12px}label{font-weight:700}.primary{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffd700,#b8860b);font-weight:800;color:#000;margin:8px 0}.muted{opacity:.7;font-size:13px}.hidden{display:none!important}.tx{display:flex;justify-content:space-between;background:#ffffff18;padding:10px;border-radius:12px;margin:6px 0}.tx button{margin:2px}
-.bottom{position:fixed;bottom:0;right:0;left:0;display:flex;background:#0a1440;border-top:2px solid #ffd700}.bottom button{flex:1;background:none;border:0;color:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.table-wrap{overflow-x:auto;background:#fff;color:#000;border-radius:12px;margin-top:12px}table{width:750px;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:center}th{background:#0a1440;color:#ffd700}tfoot td{font-weight:800;background:#fff3cd}
-.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:100}.modal-box{background:#fff;color:#000;width:94%;max-width:560px;max-height:90vh;overflow:auto;border-radius:16px;padding:14px}
-.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:210px;margin:14px auto;position:relative}.pattern i{width:56px;height:56px;border-radius:50%;background:#ddd;display:block;border:3px solid #999;position:relative;z-index:2}.lock{position:fixed;inset:0;background:#0a1440;z-index:200;display:grid;place-items:center}.lock-card{text-align:center}.lock-icon{width:90px;border-radius:20px}
-
-
-.page{display:none!important}.page.active{display:block!important}
-body{color:#fff!important;background:#0a1440!important;background-image:none!important}
-h1,h2,h3,p,span,label,b{color:#fff!important}
-input,select{color:#fff!important;background:#1a2f7a!important;border:1px solid #ffd700!important}
-input::placeholder{color:#cccccc!important}
-.card2,.hero{background:#0f1f5c!important}
-button{color:#fff!important}.primary,.white{color:#000!important}.primary{color:#000!important}
-</style>
-</head>
-<body>
-<header class="top">
-  <button class="menu" onclick="app.toggleSidebar(true)">☰</button>
-  <div class="brand"><img src="icon.png" class="brand-icon"><div><b>حساباتي</b><span>إدارة أموالك بفخامة</span></div></div>
-  <button class="theme-btn" onclick="app.cycleTheme()">✨ <span id="themeName">ذهبي</span> ⌄</button>
-</header>
-<div class="gold-line"></div>
-<aside id="sidebar" class="sidebar">
-  <button class="close" onclick="app.toggleSidebar(false)">✕</button>
-  <img src="icon.png" class="side-icon"><h2>حساباتي</h2><p>الجرب • 784693794</p>
-  <div class="royal">👑 نسخة ملكية</div>
-  <nav>
-    <button onclick="app.show('dashboard')">🏠 الرئيسية</button>
-    <button onclick="app.show('add')">➕ إضافة حركة</button>
-    <button onclick="app.show('transfer')">🔁 تحويل بين الحسابات</button>
-    <button onclick="app.show('statement')">📊 التقرير / كشف الحساب</button>
-    <button onclick="app.show('accounts')">🏦 الحسابات</button>
-    <button onclick="app.show('settings')">⚙️ الإعدادات والثيمات</button>
-    <button onclick="app.contact()">📞 تواصل معنا</button>
-  </nav>
-</aside>
-<main>
-<!-- الرئيسية نفس الصورة -->
-<section id="page-dashboard" class="page active">
-  <div class="hero"><span class="live">● مباشر</span><h3>💰 إجمالي الرصيد</h3><h1>👑 مرحباً بك في حساباتي</h1><p>سجّل دخلك ومصروفك، وتابع تحويلاتك، واطبع كشف حساب احترافي.</p>
-  <div class="stack"><div class="stack-card"><span>⬆️ القبض</span><b id="sumIn">0</b></div><div class="stack-card"><span>⬇️ الصرف</span><b id="sumOut">0</b></div><div class="stack-card gold-card"><span>💎 الصافي</span><b id="sumNet">0</b><small>ريال</small></div></div>
-  <div class="row2"><button class="white" onclick="app.show('add')">➕ حركة جديدة</button><button class="outline" onclick="app.show('transfer')">🔁 تحويل</button></div></div>
-  <h3>آخر الحركات</h3><div id="recent"></div>
-</section>
-<!-- إضافة حركة نفس الصورة -->
-<section id="page-add" class="page"><div class="card2"><h2>➕ إضافة حركة جديدة</h2>
-  <div class="seg2"><button id="btnIn" onclick="app.setType('in')">⬆️ قبض</button><button id="btnOut" onclick="app.setType('out')">⬇️ صرف</button></div>
-  <label>المبلغ</label><input id="amount" type="number" placeholder="مثال : 50000">
-  <label>العملة</label><select id="currency"><option value="YER">🇾🇪 ريال يمني</option><option value="SAR">🇸🇦 ريال سعودي</option><option value="USD">🇺🇸 دولار</option></select>
-  <label>التاريخ</label><input id="date" type="date">
-  <label>الحساب</label><select id="fromAcc"></select>
-  <label>البيان</label><input id="desc" placeholder="مثال: قبض من العميل">
-  <button class="primary" onclick="app.saveTx()">💾 حفظ الحركة</button></div></section>
-<!-- تحويل تبويب لحاله -->
-<section id="page-transfer" class="page"><div class="card2"><h2>🔁 تحويل من حساب إلى حساب</h2><p class="muted">يتم تسجيل قيدين: صرف من الحساب الأول + قبض في الحساب الثاني. وسيظهران في الرئيسية للتعديل والحذف.</p>
-  <label>من حساب</label><select id="trFrom"></select><label>إلى حساب</label><select id="trTo"></select>
-  <label>المبلغ</label><input id="trAmount" type="number" placeholder="المبلغ"><label>العملة</label><select id="trCurr"><option>YER</option><option>SAR</option><option>USD</option></select><label>التاريخ</label><input id="trDate" type="date"><label>البيان</label><input id="trDesc" placeholder="تحويل">
-  <button class="primary" onclick="app.saveTransfer()">🔁 تنفيذ التحويل</button></div></section>
-<!-- تقرير -->
-<section id="page-statement" class="page"><div class="card2"><h2>📊 كشف حساب</h2>
-  <label>الحساب</label><select id="stAcc"></select><label>العملة</label><select id="stCurr"><option value="ALL">كل العملات</option><option>YER</option><option>SAR</option><option>USD</option></select>
-  <label>الفترة</label><select id="stPeriod" onchange="app.periodChange()"><option value="today">اليوم</option><option value="month">هذا الشهر</option><option value="year">هذه السنة</option><option value="custom">من تاريخ إلى تاريخ</option></select>
-  <div id="customDates" class="hidden"><input id="stFrom" type="date"><input id="stTo" type="date"></div>
-  <button class="primary" onclick="app.showStatement()">👁️ عرض الكشف</button><div id="statementWrap"></div></div></section>
-<section id="page-accounts" class="page"><div class="card2"><h2>🏦 الحسابات</h2><div id="accList"></div><h3>إضافة حساب</h3><input id="accName" placeholder="اسم الحساب"><select id="accType"><option>صندوق</option><option>بنك</option><option>عميل</option><option>مورد</option></select><select id="accCurr"><option>YER</option><option>SAR</option><option>USD</option></select><input id="accOpen" type="number" placeholder="رصيد افتتاحي"><button class="primary" onclick="app.addAccount()">إضافة حساب</button></div></section>
-<section id="page-settings" class="page"><div class="card2"><h2>⚙️ الإعدادات والثيمات</h2><div id="themes"></div><h3>قفل النمط المتصل</h3><label><input type="checkbox" id="lockEnabled"> تفعيل قفل النمط</label><button onclick="app.setPatternMode()">تعيين النمط</button><div id="patternSet" class="hidden"><div id="patternSetGrid" class="pattern"></div></div><h3>نسخ احتياطي</h3><button onclick="app.backup()">💾 حفظ نسخة</button><input type="file" accept=".json" onchange="app.restore(event)"></div></section>
-</main>
-<nav class="bottom"><button onclick="app.show('dashboard')">🏠<span>الرئيسية</span></button><button onclick="app.show('add')">➕<span>إضافة</span></button><button onclick="app.show('transfer')">🔁<span>تحويل</span></button><button onclick="app.show('statement')">📊<span>تقرير</span></button><button onclick="app.show('accounts')">🏦<span>حسابات</span></button></nav>
-<div id="lockScreen" class="lock hidden"><div class="lock-card"><img src="icon.png" class="lock-icon"><h2>حساباتي</h2><p>ارسم النمط المتصل</p><div id="patternGrid" class="pattern"></div><p id="lockMsg"></p><button onclick="app.resetLock()">نسيت النمط؟</button></div></div>
-<div id="modal" class="modal hidden"><div class="modal-box"><button onclick="app.closeModal()">✕</button><div id="modalContent"></div><div class="row2"><button class="primary" onclick="app.savePDF()">💾 حفظ PDF</button><button class="primary" style="background:#fff;color:#000" onclick="app.printStatement()">🖨️ طباعة - ورقة الهاتف</button></div></div></div>
-<div id="contactSheet" class="modal hidden"><div class="modal-box"><h3>الجرب - 784693794</h3><button class="primary" onclick="app.doContact('call')">📞 اتصال</button><button class="primary" style="background:#25D366" onclick="app.doContact('wa')">💬 واتساب</button><button onclick="app.closeContact()">إلغاء</button></div></div>
-
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>حساباتي - الجرب</title><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden;width:100%}body{font-family:system-ui,Tahoma;background:#0a1440;color:#fff;padding-bottom:90px}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#0a1440;position:sticky;top:0;z-index:20;border-bottom:3px solid #ffd700}.top b{font-size:19px;display:block;line-height:1.1}.top small{font-size:11px;opacity:.8}.icon{width:46px;height:46px;border-radius:12px;border:2px solid #ffd700;object-fit:cover}.menuBtn,.themeBtn{background:#1a2f7a;border:1px solid #ffd700;color:#fff;border-radius:12px;padding:9px 11px;font-size:14px;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:12px}.hero{background:#12215e;border:2px solid #ffd700;border-radius:22px;padding:16px}.hero h1{font-size:22px;margin:10px 0 6px}.hero p{font-size:13px;opacity:.85;line-height:1.6}.live{display:inline-block;background:#2ecc71;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px}
+.stack{margin:14px 0;display:flex;flex-direction:column;gap:9px}.box{background:#ffffff1f;border-radius:15px;padding:13px;text-align:center;font-size:16px}.box b{font-size:20px;margin-right:6px}.box.gold{background:#8a8a8a;border-bottom:4px solid #ffd700}
+.row{display:flex;gap:10px}.row>*{flex:1}.btnW{background:#fff;color:#000;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px}.btnO{background:transparent;color:#fff;border:1px solid #fff;border-radius:14px;padding:14px;font-size:15px}
+.card{background:#0f1f5c;border:1px solid #ffd70066;border-radius:20px;padding:16px}.card h2{font-size:19px;margin-bottom:12px}.seg{display:flex;gap:10px;margin-bottom:12px}.seg button{flex:1;padding:13px;border-radius:13px;border:1px solid #ffd700;background:transparent;color:#fff;font-size:15px}.seg button.on{background:#ffd700;color:#000}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:14px}input,select{width:100%;padding:13px;border-radius:13px;border:1px solid #ffd700;background:#1a2f7a;color:#fff;font-size:15px;outline:none}input::placeholder{color:#ccc}
+.primary{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#ffd700,#b8860b);font-weight:800;color:#000;font-size:16px;margin-top:12px}
+.page{display:none}.page.active{display:block}.muted{font-size:12px;opacity:.7;line-height:1.6}
+.tx{display:flex;justify-content:space-between;align-items:center;background:#ffffff1a;padding:10px;border-radius:12px;margin:6px 0;font-size:14px}.tx button{margin:2px;padding:6px 9px;border-radius:8px;border:0}
+/* القائمة - مغلقة بالبداية */
+#overlay{position:fixed;inset:0;background:#0008;z-index:40;display:none}#overlay.show{display:block}
+#sidebar{position:fixed;top:0;right:0;width:280px;max-width:85vw;height:100%;background:#0a1440;z-index:50;padding:16px;transform:translateX(105%);transition:transform .25s;border-left:4px solid #ffd700;overflow-y:auto}#sidebar.open{transform:translateX(0)}
+#sidebar .sicon{width:84px;height:84px;border-radius:18px;border:3px solid #ffd700;display:block;margin:8px auto;object-fit:cover}#sidebar h2,#sidebar p{text-align:center}.royal{background:linear-gradient(135deg,#ffd700,#b8860b);color:#000;text-align:center;padding:10px;border-radius:18px;font-weight:800;margin:12px 0}
+#sidebar nav button{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid #ffffff22;color:#fff;padding:13px;font-size:15px}.close{background:#ffffff22;border:0;color:#fff;border-radius:50%;padding:8px 12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1440;border-top:2px solid #ffd700;z-index:20}.bottom button{flex:1;background:none;border:0;color:#fff;padding:10px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom button.on{color:#ffd700}
+.tbl{overflow-x:auto;background:#fff;color:#000;border-radius:12px;margin-top:12px}.tbl table{width:720px;border-collapse:collapse}.tbl th,.tbl td{border:1px solid #ddd;padding:8px;text-align:center;font-size:13px}.tbl th{background:#0a1440;color:#ffd700}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:80;padding:12px}.modal.show{display:grid}.mbox{background:#fff;color:#000;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:16px;padding:14px}.mbox button{margin:4px}
+.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:200px;margin:14px auto}.pattern i{width:54px;height:54px;border-radius:50%;background:#ddd;display:block;border:3px solid #999}
+.lock{position:fixed;inset:0;background:#0a1440;z-index:200;display:none;place-items:center}.lock.show{display:grid}.lockcard{text-align:center}
+</style></head><body>
+<header class="top"><button class="menuBtn" onclick="toggleSide(true)">☰</button><div style="display:flex;gap:8px;align-items:center"><img class="icon" src="icon.png" onerror="this.style.display='none'"><div><b>حساباتي</b><small>إدارة أموالك بفخامة</small></div></div><button class="themeBtn" onclick="cycleTheme()">✨ ذهبي ⌄</button></header>
+<div id="overlay" onclick="toggleSide(false)"></div>
+<aside id="sidebar"><button class="close" onclick="toggleSide(false)">✕</button><img class="sicon" src="icon.png" onerror="this.style.display='none'"><h2>حساباتي</h2><p>الجرب • 784693794</p><div class="royal">👑 نسخة ملكية</div><nav><button onclick="go('dashboard')">🏠 الرئيسية</button><button onclick="go('add')">➕ إضافة حركة</button><button onclick="go('transfer')">🔁 تحويل بين الحسابات</button><button onclick="go('statement')">📊 التقرير / كشف الحساب</button><button onclick="go('accounts')">🏦 الحسابات</button><button onclick="go('settings')">⚙️ الإعدادات والثيمات</button><button onclick="openContact()">📞 تواصل معنا</button></nav></aside>
+<div class="wrap">
+<section id="p-dashboard" class="page active"><div class="hero"><span class="live">● مباشر</span><h3 style="margin-top:10px">💰 إجمالي الرصيد</h3><h1>👑 مرحباً بك في حساباتي</h1><p>سجّل دخلك ومصروفك، وتابع تحويلاتك، واطبع كشف حساب احترافي.</p><div class="stack"><div class="box">⬆️ القبض <b id="sumIn">0</b></div><div class="box">⬇️ الصرف <b id="sumOut">0</b></div><div class="box gold">💎 الصافي <b id="sumNet">0</b> <small>ريال</small></div></div><div class="row"><button class="btnW" onclick="go('add')">➕ حركة جديدة</button><button class="btnO" onclick="go('transfer')">🔁 تحويل</button></div></div><h3 style="margin:14px 0 6px">آخر الحركات</h3><div id="recent"></div></section>
+<section id="p-add" class="page"><div class="card"><h2>➕ إضافة حركة جديدة</h2><div class="seg"><button id="bIn" class="on" onclick="setType('in')">⬆️ قبض</button><button id="bOut" onclick="setType('out')">⬇️ صرف</button></div><label>المبلغ</label><input id="amount" type="number" placeholder="مثال : 50000"><label>العملة</label><select id="currency"><option value="YER">🇾🇪 ريال يمني</option><option value="SAR">🇸🇦 ريال سعودي</option><option value="USD">🇺🇸 دولار</option></select><label>التاريخ</label><input id="date" type="date"><label>الحساب</label><select id="fromAcc"></select><label>البيان</label><input id="desc" placeholder="مثال: قبض من العميل"><button class="primary" onclick="saveTx()">💾 حفظ الحركة</button></div></section>
+<section id="p-transfer" class="page"><div class="card"><h2>🔁 تحويل من حساب إلى حساب</h2><p class="muted">يتم تسجيل قيدين: صرف من الحساب الأول + قبض في الحساب الثاني.</p><label>من حساب</label><select id="trFrom"></select><label>إلى حساب</label><select id="trTo"></select><label>المبلغ</label><input id="trAmount" type="number" placeholder="المبلغ"><label>العملة</label><select id="trCurr"><option>YER</option><option>SAR</option><option>USD</option></select><label>التاريخ</label><input id="trDate" type="date"><label>البيان</label><input id="trDesc" placeholder="تحويل"><button class="primary" onclick="saveTransfer()">🔁 تنفيذ التحويل</button></div></section>
+<section id="p-statement" class="page"><div class="card"><h2>📊 كشف حساب</h2><label>الحساب</label><select id="stAcc"></select><label>العملة</label><select id="stCurr"><option value="ALL">كل العملات</option><option>YER</option><option>SAR</option><option>USD</option></select><label>الفترة</label><select id="stPeriod" onchange="periodChange()"><option value="today">اليوم</option><option value="month">هذا الشهر</option><option value="year">هذه السنة</option><option value="custom">من تاريخ إلى تاريخ</option></select><div id="customDates" style="display:none"><input id="stFrom" type="date"><input id="stTo" type="date"></div><button class="primary" onclick="showStatement()">👁️ عرض الكشف</button><div id="statementWrap"></div></div></section>
+<section id="p-accounts" class="page"><div class="card"><h2>🏦 الحسابات</h2><div id="accList"></div><h3 style="margin-top:14px">إضافة حساب</h3><input id="accName" placeholder="اسم الحساب"><select id="accType"><option>صندوق</option><option>بنك</option><option>عميل</option><option>مورد</option></select><select id="accCurr"><option>YER</option><option>SAR</option><option>USD</option></select><input id="accOpen" type="number" placeholder="رصيد افتتاحي"><button class="primary" onclick="addAccount()">إضافة حساب</button></div></section>
+<section id="p-settings" class="page"><div class="card"><h2>⚙️ الإعدادات والثيمات</h2><div id="themes" class="row" style="flex-wrap:wrap"></div><h3 style="margin-top:14px">قفل النمط المتصل</h3><label><input type="checkbox" id="lockEnabled" style="width:auto"> تفعيل قفل النمط</label><button class="primary" onclick="setPatternMode()">تعيين النمط</button><div id="patternSet" style="display:none"><div id="patternSetGrid" class="pattern"></div></div><h3 style="margin-top:14px">نسخ احتياطي</h3><button class="primary" onclick="backup()">💾 حفظ نسخة</button><input type="file" accept=".json" onchange="restore(event)" style="margin-top:10px"></div></section>
+</div>
+<nav class="bottom"><button class="on" data-p="dashboard" onclick="go('dashboard')">🏠<span>الرئيسية</span></button><button data-p="add" onclick="go('add')">➕<span>إضافة</span></button><button data-p="transfer" onclick="go('transfer')">🔁<span>تحويل</span></button><button data-p="statement" onclick="go('statement')">📊<span>تقرير</span></button><button data-p="accounts" onclick="go('accounts')">🏦<span>حسابات</span></button></nav>
+<div id="lockScreen" class="lock"><div class="lockcard"><h2>حساباتي</h2><p>ارسم النمط المتصل</p><div id="patternGrid" class="pattern"></div><p id="lockMsg"></p><button onclick="resetLock()" style="padding:10px 16px;border-radius:10px">نسيت النمط؟</button></div></div>
+<div id="modal" class="modal"><div class="mbox"><button onclick="closeModal()">✕ إغلاق</button><div id="modalContent"></div><div class="row"><button class="primary" onclick="savePDF()">💾 حفظ PDF</button><button class="primary" style="background:#fff;color:#000;border:1px solid #000" onclick="printStatement()">🖨️ طباعة</button></div></div></div>
+<div id="contactSheet" class="modal"><div class="mbox"><h3>الجرب - 784693794</h3><button class="primary" onclick="doContact('call')">📞 اتصال</button><button class="primary" style="background:#25D366" onclick="doContact('wa')">💬 واتساب</button><button onclick="closeContact()">إلغاء</button></div></div>
 <script>
-/* js/app.js */
-const app={type:'in',txs:JSON.parse(localStorage.getItem('aljarb_txs')||'[]'),accs:JSON.parse(localStorage.getItem('aljarb_accs')||'null')||[{id:'1',name:'الصندوق الرئيسي',type:'صندوق',curr:'YER',open:0},{id:'2',name:'البنك',type:'بنك',curr:'SAR',open:0},{id:'3',name:'العميل أحمد',type:'عميل',curr:'YER',open:0}],theme:localStorage.getItem('aljarb_theme')||'royal-gold',lock:JSON.parse(localStorage.getItem('aljarb_lock')||'{"enabled":false,"pattern":[]}'),
-save(){localStorage.setItem('aljarb_txs',JSON.stringify(this.txs));localStorage.setItem('aljarb_accs',JSON.stringify(this.accs));localStorage.setItem('aljarb_theme',this.theme);localStorage.setItem('aljarb_lock',JSON.stringify(this.lock))},
-balance(id,curr){let a=this.accs.find(x=>x.id==id);let b=a?a.open:0;for(let t of this.txs){if(t.curr!==curr)continue;if(t.to==id)b+=+t.amount;if(t.from==id)b-=+t.amount}return b},
-show(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');this.toggleSidebar(false);this.render()},
-toggleSidebar(o){let s=document.getElementById('sidebar');if(o===true)s.classList.add('open');else s.classList.remove('open')},
-setType(t){this.type=t;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.type==t))},
-render(){document.body.dataset.theme=this.theme;let opts=this.accs.map(a=>`<option value="${a.id}">${a.name} - ${a.curr}</option>`).join('');['fromAcc','toAcc','stAcc'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=(id=='stAcc'?'<option value="ALL">كل الحسابات</option>':'')+opts});
-let today=new Date().toISOString().slice(0,10);if(!document.getElementById('date').value)document.getElementById('date').value=today;
-let chips={};this.accs.forEach(a=>{chips[a.curr]=(chips[a.curr]||0)+this.balance(a.id,a.curr)});
-document.getElementById('currencyCards').innerHTML=Object.entries(chips).map(([c,v])=>`<span>${c}: ${v.toLocaleString()}</span>`).join('');
-document.getElementById('totalBal').textContent=Object.values(chips).reduce((s,v)=>s+v,0).toLocaleString();
-let tin=0,tout=0;this.txs.forEach(t=>{if(t.date==today){if(t.type=='in')tin+=+t.amount;if(t.type=='out')tout+=+t.amount}});document.getElementById('todayIn').textContent=tin.toLocaleString();document.getElementById('todayOut').textContent=tout.toLocaleString();
-document.getElementById('recent').innerHTML=this.txs.slice(-5).reverse().map(t=>`<div class="tx"><span>${t.desc||t.type} - ${t.date}</span><b>${t.type=='out'?'-':'+'}${(+t.amount).toLocaleString()} ${t.curr}</b></div>`).join('')||'لا توجد عمليات بعد';
-document.getElementById('accList').innerHTML=this.accs.map(a=>`<div class="tx"><span>${a.name} (${a.type}) - ${a.curr}</span><b>${this.balance(a.id,a.curr).toLocaleString()}</b></div>`).join('');
-document.getElementById('themes').innerHTML=[['royal-gold','👑 ملكي ذهبي'],['emerald','💚 زمردي'],['midnight','🌙 ليلي'],['rose','🌹 وردي فاخر'],['blue','💙 أزرق ملكي'],['light','🤍 فاتح فاخر']].map(([k,n])=>`<button onclick="app.setTheme('${k}')">${n}</button>`).join('');
-document.getElementById('lockEnabled').checked=this.lock.enabled;},
-setTheme(t){this.theme=t;this.save();this.render()},
-saveTx(){let from=document.getElementById('fromAcc').value,to=document.getElementById('toAcc').value,amount=+document.getElementById('amount').value,curr=document.getElementById('currency').value,date=document.getElementById('date').value,desc=document.getElementById('desc').value;if(!amount)return alert('ادخل المبلغ');if(this.type=='transfer'&&from==to)return alert('اختر حسابين مختلفين');this.txs.push({from,to,amount,curr,date,desc,type:this.type});this.save();this.render();alert('تم حفظ العملية ✅');this.show('dashboard')},
-addAccount(){let n=document.getElementById('accName').value;if(!n)return alert('ادخل اسم الحساب');this.accs.push({id:Date.now()+'',name:n,type:document.getElementById('accType').value,curr:document.getElementById('accCurr').value,open:+document.getElementById('accOpen').value||0});this.save();this.render();alert('تم إضافة الحساب')},
-periodChange(){document.getElementById('customDates').classList.toggle('hidden',document.getElementById('stPeriod').value!=='custom')},
-showStatement(){let acc=document.getElementById('stAcc').value,curr=document.getElementById('stCurr').value,per=document.getElementById('stPeriod').value;let from,to;let now=new Date();if(per=='today'){from=to=now.toISOString().slice(0,10)}else if(per=='month'){from=now.toISOString().slice(0,7)+'-01';to=now.toISOString().slice(0,10)}else if(per=='year'){from=now.getFullYear()+'-01-01';to=now.getFullYear()+'-12-31'}else{from=document.getElementById('stFrom').value;to=document.getElementById('stTo').value}
-let rows=this.txs.filter(t=>(acc=='ALL'||t.from==acc||t.to==acc)&&(curr=='ALL'||t.curr==curr)&&(!from||t.date>=from)&&(!to||t.date<=to)).sort((a,b)=>a.date.localeCompare(b.date));
-let bal=0,td=0,tc=0;let html=rows.map(t=>{let d=0,c=0;if(acc=='ALL'){if(t.type=='in')c=+t.amount;else if(t.type=='out')d=+t.amount;else c=+t.amount}else{if(t.to==acc)c=+t.amount;if(t.from==acc)d=+t.amount}bal+=c-d;td+=d;tc+=c;return `<tr><td>${t.date}</td><td>${t.desc||''}</td><td>${d?d.toLocaleString():''}</td><td>${c?c.toLocaleString():''}</td><td>${bal.toLocaleString()}</td></tr>`}).join('');
-let net=tc-td;let foot=`<tr><td colspan="2">الإجمالي</td><td>${td.toLocaleString()}</td><td>${tc.toLocaleString()}</td><td>${bal.toLocaleString()}</td></tr><tr><td colspan="2">صافي الرصيد</td><td>${net<0?Math.abs(net).toLocaleString():''}</td><td>${net>0?net.toLocaleString():''}</td><td>${bal.toLocaleString()}</td></tr>`;
-let table=`<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المدين</th><th>الدائن</th><th>الرصيد</th></tr></thead><tbody>${html||'<tr><td colspan="5">لا توجد بيانات</td></tr>'}</tbody><tfoot>${foot}</tfoot></table></div><p>من ${from||''} إلى ${to||''} | العملة: ${curr}</p>`;
-document.getElementById('statementWrap').innerHTML=table;document.getElementById('modalContent').innerHTML=table;document.getElementById('modal').classList.remove('hidden')},
-closeModal(){document.getElementById('modal').classList.add('hidden')},
-savePDF(){window.print()},
-printStatement(){window.print()},
-openSettings(){this.show('settings')},
-contact(t){document.getElementById('contactSheet').classList.remove('hidden')},
-doContact(t){if(t=='call')location.href='tel:784693794';else location.href='https://wa.me/967784693794';this.closeContact()},
-closeContact(){document.getElementById('contactSheet').classList.add('hidden')},
-backup(){let data=JSON.stringify({accs:this.accs,txs:this.txs,theme:this.theme},null,2);let blob=new Blob([data],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Aljarb-App-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('تم حفظ النسخة في مجلد Aljarb-App')},
-restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);this.accs=d.accs||this.accs;this.txs=d.txs||this.txs;this.save();this.render();alert('تم استعادة النسخة ✅')}catch{alert('ملف غير صالح')}};r.readAsText(f)},
-buildPattern(el,mode){let dots=[...el.querySelectorAll('i')];dots.forEach(d=>{d.onclick=()=>{d.classList.toggle('on');let cur=dots.filter(x=>x.classList.contains('on')).map(x=>x.dataset.i).join('-');if(mode=='lock'){if(cur.split('-').length>=4){if(cur==this.lock.pattern.join('-')){el.closest('.lock').classList.add('hidden')}else{document.getElementById('lockMsg').textContent='النمط غير صحيح ❌';dots.forEach(x=>x.classList.remove('on'))}}}else{if(cur.split('-').length>=4){if(!this._first){this._first=cur;alert('أعد رسم النمط للتأكيد');dots.forEach(x=>x.classList.remove('on'))}else if(cur==this._first){this.lock.pattern=cur.split('-');this.lock.enabled=true;this.save();alert('تم تعيين النمط ✅');this._first=null}else{alert('النمط غير مطابق');this._first=null;dots.forEach(x=>x.classList.remove('on'))}}}}})},
-setPatternMode(){document.getElementById('patternSet').classList.remove('hidden');let g=document.getElementById('patternSetGrid');g.innerHTML='';for(let i=0;i<9;i++)g.innerHTML+=`<i data-i="${i}"></i>`;this.buildPattern(g,'set');this._first=null},
-resetLock(){if(confirm('مسح قفل النمط؟')){this.lock={enabled:false,pattern:[]};this.save();document.getElementById('lockScreen').classList.add('hidden')}},
-init(){let g=document.getElementById('patternGrid');for(let i=0;i<9;i++)g.innerHTML+=`<i data-i="${i}"></i>`;this.buildPattern(g,'lock');document.getElementById('lockEnabled').onchange=e=>{this.lock.enabled=e.target.checked;this.save();if(e.target.checked)this.setPatternMode()};if(this.lock.enabled&&this.lock.pattern.length){document.getElementById('lockScreen').classList.remove('hidden')};this.setType('in');this.render()}};
-window.app=app;document.addEventListener('DOMContentLoaded',()=>app.init());
-
-/* js/fix-v2.js */
-// fix-v2.js - ضعه بعد js/app.js في index.html
-// 1) سحب الشاشة لليسار يفتح القائمة الجانبية
-(function(){
-  let sx=0, sy=0;
-  document.addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
-  document.addEventListener('touchend', e=>{
-    let dx = e.changedTouches[0].clientX - sx;
-    let dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 80 && Math.abs(dy) < 60) {
-      if (dx < 0) app.toggleSidebar(true); // سحب لليسار = فتح
-      else app.toggleSidebar(false); // سحب لليمين = اغلاق
-    }
-  }, {passive:true});
-  // خلفية التطبيق من الأيقونة
-  document.body.style.backgroundImage = "linear-gradient(rgba(26,11,46,.88),rgba(26,11,46,.92)), url('background.png')";
-  document.body.style.backgroundSize = "cover";
-  document.body.style.backgroundAttachment = "fixed";
-  document.body.style.backgroundPosition = "center";
-})();
-
-// 2) حفظ PDF حقيقي - يشتغل داخل APK
-app.savePDF = async function(){
-  try{
-    let el = document.getElementById('modalContent');
-    if(!el || !el.innerHTML) return alert('اعرض الكشف أولا ثم اضغط حفظ');
-    // نستخدم window.print كبديل في المتصفح + توليد ملف HTML للـ APK
-    let html = '<html dir="rtl"><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#1a0b2e;color:#ffd700}</style></head><body><h2>الجرب - كشف حساب</h2>' + el.innerHTML + '<script>document.body.style.backgroundImage="none";document.body.style.background="#0a1440";</script></body></html>';
-    let blob = new Blob([html], {type:'text/html'});
-    // في APK: حفظ عبر Capacitor Filesystem ان وجد
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
-      const { Filesystem, Directory } = window.Capacitor.Plugins;
-      let fileName = 'Aljarb-App/kashf-' + new Date().toISOString().slice(0,10) + '.html';
-      await Filesystem.writeFile({ path: fileName, data: await blob.text(), directory: Directory.Documents, recursive: true });
-      alert('تم الحفظ في ملفات الهاتف / Documents / Aljarb-App ✅');
-      return;
-    }
-    // في المتصفح: تحميل مباشر
-    let a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'kashf-aljarb.html'; a.click();
-    alert('تم تحميل الكشف - افتحه واضغط مشاركة > طباعة > حفظ PDF');
-  }catch(e){ alert('خطأ: '+e.message); }
-};
-
-// 3) طباعة - تفتح ورقة الطباعة في الهاتف
-app.printStatement = async function(){
-  let el = document.getElementById('modalContent');
-  if(!el || !el.innerHTML) return alert('اعرض الكشف أولا');
-  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
-    // في APK: نشارك الملف فيفتح لك خيار الطباعة / حفظ PDF من تطبيقات الهاتف
-    await this.savePDF();
-    return;
-  }
-  // في المتصفح
-  let w = window.open('', '_blank');
-  w.document.write('<html dir="rtl"><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}</style></head><body>' + el.innerHTML + '<script>document.body.style.backgroundImage="none";document.body.style.background="#0a1440";</script></body></html>');
-  w.document.close(); setTimeout(()=>{ w.print(); }, 500);
-};
-
-// 4) نسخ احتياطي يحفظ فعلا في ملفات الهاتف
-app.backup = async function(){
-  let data = JSON.stringify({accs:this.accs, txs:this.txs, theme:this.theme}, null, 2);
-  let fileName = 'Aljarb-App-backup-' + new Date().toISOString().slice(0,10) + '.json';
-  try{
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
-      const { Filesystem, Directory } = window.Capacitor.Plugins;
-      await Filesystem.writeFile({ path: 'Aljarb-App/' + fileName, data: data, directory: Directory.Documents, recursive: true });
-      alert('تم حفظ النسخة ✅ في: ملفات الهاتف / Documents / Aljarb-App / ' + fileName);
-      return;
-    }
-  }catch(e){ console.log(e); }
-  let blob = new Blob([data], {type:'application/json'});
-  let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click();
-  alert('تم تحميل النسخة - انقلها لمجلد Aljarb-App في ملفات الهاتف');
-};
-
-/* js/fix-v3.js */
-// fix-v3.js - ضعه بعد fix-v2.js أو بداله
-// 1) حفظ وطباعة ونسخ احتياطي - بدون Directory (اللي كان يسبب الخطأ)
-async function aljarbSaveFile(fileName, content){
-  try{
-    const Cap = window.Capacitor;
-    const FS = Cap && Cap.Plugins && Cap.Plugins.Filesystem;
-    if(FS){
-      // directory كنص وليس Directory.Documents
-      const res = await FS.writeFile({ path: 'Aljarb-App/' + fileName, data: content, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
-      return res.uri || ('Documents/Aljarb-App/' + fileName);
-    }
-  }catch(e){ console.log('FS fail', e); }
-  // بديل: تحميل عادي
-  let blob = new Blob([content], {type:'text/html;charset=utf-8'});
-  let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click();
-  return fileName;
-}
-app.savePDF = async function(){
-  let el = document.getElementById('modalContent');
-  if(!el || !el.innerHTML.trim()) return alert('اعرض الكشف أولا ثم اضغط حفظ');
-  let html = '<html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#1a0b2e;color:#ffd700}</style></head><body><h2 style="text-align:center">الجرب 👑 - كشف حساب</h2>' + el.innerHTML + '<script>document.body.style.backgroundImage="none";document.body.style.background="#0a1440";</script></body></html>';
-  let name = 'kashf-' + new Date().toISOString().slice(0,10) + '.html';
-  let uri = await aljarbSaveFile(name, html);
-  // فتح ورقة المشاركة / الطباعة حق الهاتف
-  try{
-    const Share = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
-    if(Share && uri && uri.startsWith('file')){
-      await Share.share({ title:'كشف حساب الجرب', url: uri, dialogTitle:'حفظ / طباعة الكشف' });
-      return;
-    }
-  }catch(e){ console.log(e); }
-  alert('تم حفظ الكشف ✅ في: ملفات الهاتف / Documents / Aljarb-App / ' + name + '\nافتحه من الملفات واضغط مشاركة > طباعة > حفظ PDF');
-};
-app.printStatement = async function(){ await this.savePDF(); };
-app.backup = async function(){
-  let data = JSON.stringify({accs:this.accs, txs:this.txs, theme:this.theme}, null, 2);
-  let name = 'Aljarb-App-backup-' + new Date().toISOString().slice(0,10) + '.json';
-  let uri = await aljarbSaveFile(name, data);
-  alert('تم حفظ النسخة ✅ في: ملفات الهاتف / Documents / Aljarb-App / ' + name);
-};
-
-// 2) قفل النمط المتصل - خط واحد متصل مثل قفل الجوال
-function buildConnectedPattern(container, onDone){
-  container.innerHTML = '';
-  container.style.position = 'relative';
-  container.style.touchAction = 'none';
-  // شبكة 3x3
-  let dots = [];
-  for(let i=0;i<9;i++){
-    let d = document.createElement('i');
-    d.dataset.i = i;
-    d.style.cssText = 'width:56px;height:56px;border-radius:50%;background:#ddd;display:block;border:3px solid #999;position:relative;z-index:2';
-    container.appendChild(d); dots.push(d);
-  }
-  let svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('width','210'); svg.setAttribute('height','210');
-  svg.style.cssText = 'position:absolute;inset:0;z-index:1;pointer-events:none';
-  container.appendChild(svg);
-  let path = document.createElementNS('http://www.w3.org/2000/svg','polyline');
-  path.setAttribute('fill','none'); path.setAttribute('stroke','#ffd700'); path.setAttribute('stroke-width','5'); path.setAttribute('stroke-linecap','round');
-  svg.appendChild(path);
-  let seq = [], drawing = false;
-  function pos(i){
-    let r = dots[i].getBoundingClientRect(); let c = container.getBoundingClientRect();
-    return (r.left - c.left + 28) + ',' + (r.top - c.top + 28);
-  }
-  function add(i){
-    if(seq.includes(i)) return;
-    seq.push(i); dots[i].style.background = '#ffd700'; dots[i].style.borderColor = '#b8860b';
-    path.setAttribute('points', seq.map(pos).join(' '));
-  }
-  function hit(x,y){
-    for(let i=0;i<9;i++){
-      let r = dots[i].getBoundingClientRect();
-      if(x>=r.left-10 && x<=r.right+10 && y>=r.top-10 && y<=r.bottom+10) return i;
-    }
-    return -1;
-  }
-  function reset(){ seq=[]; dots.forEach(d=>{d.style.background='#ddd'; d.style.borderColor='#999'}); path.setAttribute('points',''); }
-  container.addEventListener('pointerdown', e=>{ drawing=true; container.setPointerCapture(e.pointerId); let i=hit(e.clientX,e.clientY); if(i>=0) add(i); });
-  container.addEventListener('pointermove', e=>{ if(!drawing) return; let i=hit(e.clientX,e.clientY); if(i>=0) add(i); });
-  container.addEventListener('pointerup', ()=>{
-    if(!drawing) return; drawing=false;
-    if(seq.length>=4){ let cur = seq.join('-'); onDone(cur, reset); }
-    else reset();
-  });
-}
-// نستبدل دالة النمط القديمة بالجديدة المتصلة
-app.buildPattern = function(el, mode){
-  buildConnectedPattern(el, (cur, reset)=>{
-    if(mode=='lock'){
-      if(cur == this.lock.pattern.join('-')){ el.closest('.lock').classList.add('hidden'); }
-      else{ document.getElementById('lockMsg').textContent='النمط غير صحيح ❌'; reset(); }
-    } else {
-      if(!this._first){ this._first=cur; alert('أعد رسم نفس النمط للتأكيد'); reset(); }
-      else if(cur==this._first){ this.lock.pattern=cur.split('-'); this.lock.enabled=true; this.save(); alert('تم تعيين النمط المتصل ✅'); this._first=null; reset(); }
-      else{ alert('النمط غير مطابق، ارسم من جديد'); this._first=null; reset(); }
-    }
-  });
-};
-// إعادة بناء الشبكتين بالنمط المتصل
-(function(){
-  let g1=document.getElementById('patternGrid'); if(g1) app.buildPattern(g1,'lock');
-  // عند فتح تعيين النمط يعاد بناؤه تلقائيا من setPatternMode
-  let origSet = app.setPatternMode;
-  app.setPatternMode = function(){ document.getElementById('patternSet').classList.remove('hidden'); let g=document.getElementById('patternSetGrid'); this.buildPattern(g,'set'); this._first=null; };
-})();
-
-/* js/fix-v4.js */
-// fix-v4.js - طباعة أصلية تفتح ورقة طباعة الهاتف تلقائيا
-// يستخدم إضافة @capacitor-community/print إن وجدت، وإلا يفتح الملف عبر Share
-app.printStatement = async function(){
-  let el = document.getElementById('modalContent');
-  if(!el || !el.innerHTML.trim()) return alert('اعرض الكشف أولا');
-  let html = '<html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#0a1440;color:#ffd700}</style></head><body><h2 style="text-align:center">حساباتي - الجرب 👑 - كشف حساب</h2>' + el.innerHTML + '<script>document.body.style.backgroundImage="none";document.body.style.background="#0a1440";</script></body></html>';
-  try{
-    const P = window.Capacitor && window.Capacitor.Plugins && (window.Capacitor.Plugins.Print || window.Capacitor.Plugins.Printer);
-    if(P && P.print){
-      await P.print({ content: html });
-      alert('تم فتح ورقة الطباعة 🖨️');
-      return;
-    }
-  }catch(e){ console.log('print plugin', e); }
-  // بديل: حفظ الملف ثم مشاركته - من المشاركة اختر طباعة
-  try{
-    const FS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
-    if(FS){
-      let name = 'kashf-' + new Date().toISOString().slice(0,10) + '.html';
-      let r = await FS.writeFile({ path:'Aljarb-App/'+name, data: html, directory:'DOCUMENTS', encoding:'utf8', recursive:true });
-      const Share = window.Capacitor.Plugins.Share;
-      if(Share && r.uri) await Share.share({ title:'كشف حساب', url:r.uri, dialogTitle:'اختر طباعة من هنا' });
-      alert('تم الحفظ في Documents/Aljarb-App - افتح الملف واختر طباعة');
-      return;
-    }
-  }catch(e){ console.log(e); }
-  let w = window.open('', '_blank'); w.document.write(html); w.document.close(); setTimeout(()=>w.print(), 500);
-};
-app.savePDF = async function(){ await this.printStatement(); };
-</script><script>document.body.style.backgroundImage="none";document.body.style.background="#0a1440";</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+let accs=JSON.parse(localStorage.getItem('aljarb_accs')||'[]'); if(!accs.length) accs=[{id:1,name:'الصندوق الرئيسي',type:'صندوق',curr:'YER',open:0}];
+let txs=JSON.parse(localStorage.getItem('aljarb_txs')||'[]');
+let lock=JSON.parse(localStorage.getItem('aljarb_lock')||'{"enabled":false,"pattern":[]}');
+let curType='in', themes=[['ذهبي','#0a1440'],['زمردي','#06281e'],['بنفسجي','#2a0a4a']], themeIdx=0;
+function save(){localStorage.setItem('aljarb_accs',JSON.stringify(accs));localStorage.setItem('aljarb_txs',JSON.stringify(txs));localStorage.setItem('aljarb_lock',JSON.stringify(lock));}
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.p==p));toggleSide(false);window.scrollTo(0,0);render();}
+function toggleSide(o){document.getElementById('sidebar').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o);}
+function setType(t){curType=t;document.getElementById('bIn').classList.toggle('on',t=='in');document.getElementById('bOut').classList.toggle('on',t=='out');}
+function fillSelects(){let opts=accs.map(a=>'<option value="'+a.id+'">'+a.name+' ('+a.curr+')</option>').join('');['fromAcc','trFrom','trTo','stAcc'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=opts;});}
+function render(){fillSelects();let inn=0,out=0;txs.forEach(t=>{if(t.type=='in')inn+=+t.amount;else out+=+t.amount;});document.getElementById('sumIn').textContent=inn.toLocaleString();document.getElementById('sumOut').textContent=out.toLocaleString();document.getElementById('sumNet').textContent=(inn-out).toLocaleString();document.getElementById('recent').innerHTML=txs.slice(-8).reverse().map((t,i)=>{let idx=txs.length-1-i;return '<div class="tx"><span>'+(t.type=='in'?'⬆️':'⬇️')+' '+t.desc+' - '+t.amount+' '+t.curr+'</span><span><button onclick="delTx('+idx+')">🗑️</button></span></div>'}).join('')||'لا توجد حركات بعد';document.getElementById('accList').innerHTML=accs.map(a=>'<div class="tx"><span>🏦 '+a.name+' - '+a.curr+'</span></div>').join('');}
+function saveTx(){let a=+document.getElementById('amount').value;if(!a)return alert('اكتب المبلغ');txs.push({type:curType,amount:a,curr:document.getElementById('currency').value,date:document.getElementById('date').value||new Date().toISOString().slice(0,10),acc:+document.getElementById('fromAcc').value,desc:document.getElementById('desc').value||(curType=='in'?'قبض':'صرف')});save();render();alert('تم الحفظ ✅');go('dashboard');}
+function saveTransfer(){let a=+document.getElementById('trAmount').value;if(!a)return alert('اكتب المبلغ');let f=+document.getElementById('trFrom').value,t=+document.getElementById('trTo').value;if(f==t)return alert('اختر حسابين مختلفين');let d=document.getElementById('trDate').value||new Date().toISOString().slice(0,10),c=document.getElementById('trCurr').value,ds=document.getElementById('trDesc').value||'تحويل';txs.push({type:'out',amount:a,curr:c,date:d,acc:f,desc:ds+' (تحويل)'});txs.push({type:'in',amount:a,curr:c,date:d,acc:t,desc:ds+' (تحويل)'});save();render();alert('تم التحويل ✅');go('dashboard');}
+function delTx(i){if(confirm('حذف الحركة؟')){txs.splice(i,1);save();render();}}
+function addAccount(){let n=document.getElementById('accName').value.trim();if(!n)return alert('اكتب اسم الحساب');accs.push({id:Date.now(),name:n,type:document.getElementById('accType').value,curr:document.getElementById('accCurr').value,open:+document.getElementById('accOpen').value||0});save();render();alert('تم إضافة الحساب ✅');}
+function periodChange(){document.getElementById('customDates').style.display=document.getElementById('stPeriod').value=='custom'?'block':'none';}
+function showStatement(){let acc=+document.getElementById('stAcc').value,curr=document.getElementById('stCurr').value;let list=txs.filter(t=>t.acc==acc&&(curr=='ALL'||t.curr==curr));let bal=0,rows=list.map(t=>{let d=t.type=='in'?+t.amount:0,c=t.type=='out'?+t.amount:0;bal+=d-c;return '<tr><td>'+t.date+'</td><td>'+t.desc+'</td><td>'+(d||'')+'</td><td>'+(c||'')+'</td><td>'+bal+'</td></tr>'}).join('');let html='<div class="tbl"><table><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>'+rows+'</table></div><p style="text-align:center;margin-top:10px">الصافي: '+bal+'</p>';document.getElementById('statementWrap').innerHTML=html;document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function cycleTheme(){themeIdx=(themeIdx+1)%themes.length;document.body.style.background=themes[themeIdx][1];}
+function openContact(){document.getElementById('contactSheet').classList.add('show');}function closeContact(){document.getElementById('contactSheet').classList.remove('show');}
+function doContact(k){if(k=='call')location.href='tel:+967784693794';else location.href='https://wa.me/967784693794';}
+async function savePDF(){await printStatement();} 
+async function printStatement(){let el=document.getElementById('modalContent');if(!el||!el.innerHTML.trim())return alert('اعرض الكشف أولا');let html='<html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}</style></head><body><h2 style="text-align:center">حساباتي - الجرب - كشف حساب</h2>'+el.innerHTML+'</body></html>';try{let FS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;if(FS){let name='kashf-'+new Date().toISOString().slice(0,10)+'.html';let r=await FS.writeFile({path:'Aljarb-App/'+name,data:html,directory:'DOCUMENTS',encoding:'utf8',recursive:true});let Share=window.Capacitor.Plugins.Share;if(Share&&r.uri)await Share.share({title:'كشف حساب',url:r.uri,dialogTitle:'اختر طباعة'});alert('تم الحفظ في Documents/Aljarb-App - اختر من الورقة: طباعة أو حفظ PDF');return;}}catch(e){console.log(e);}let w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);}
+async function backup(){let data=JSON.stringify({accs,txs},null,2);try{let FS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;if(FS){await FS.writeFile({path:'Aljarb-App/backup-'+new Date().toISOString().slice(0,10)+'.json',data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});alert('تم حفظ النسخة في Documents/Aljarb-App ✅');return;}}catch(e){}let b=new Blob([data],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Aljarb-backup.json';a.click();}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);accs=d.accs||accs;txs=d.txs||txs;save();render();alert('تم استعادة النسخة ✅');}catch(err){alert('ملف غير صحيح');}};r.readAsText(f);}
+function buildPattern(el,mode){el.innerHTML='';for(let i=0;i<9;i++){let d=document.createElement('i');d.dataset.i=i;el.appendChild(d);}let seq=[],drawing=false;let dots=el.querySelectorAll('i');function add(i){if(seq.includes(i))return;seq.push(i);dots[i].style.background='#ffd700';}function hit(x,y){for(let i=0;i<9;i++){let r=dots[i].getBoundingClientRect();if(x>=r.left-10&&x<=r.right+10&&y>=r.top-10&&y<=r.bottom+10)return i;}return -1;}function reset(){seq=[];dots.forEach(d=>d.style.background='#ddd');}el.addEventListener('pointerdown',e=>{drawing=true;el.setPointerCapture(e.pointerId);let i=hit(e.clientX,e.clientY);if(i>=0)add(i);});el.addEventListener('pointermove',e=>{if(!drawing)return;let i=hit(e.clientX,e.clientY);if(i>=0)add(i);});el.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(seq.length>=4){let cur=seq.join('-');if(mode=='lock'){if(cur==lock.pattern.join('-')){document.getElementById('lockScreen').classList.remove('show');}else{document.getElementById('lockMsg').textContent='النمط غير صحيح ❌';reset();}}else{if(!window._first){window._first=cur;alert('أعد رسم نفس النمط للتأكيد');reset();}else if(cur==window._first){lock.pattern=cur.split('-');lock.enabled=true;document.getElementById('lockEnabled').checked=true;save();alert('تم تعيين النمط ✅');window._first=null;reset();}else{alert('النمط غير مطابق');window._first=null;reset();}}}else reset();});}
+function setPatternMode(){document.getElementById('patternSet').style.display='block';window._first=null;buildPattern(document.getElementById('patternSetGrid'),'set');}
+function resetLock(){if(confirm('مسح القفل؟')){lock={enabled:false,pattern:[]};save();document.getElementById('lockScreen').classList.remove('show');}}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);document.getElementById('trDate').value=new Date().toISOString().slice(0,10);document.getElementById('lockEnabled').checked=lock.enabled;document.getElementById('lockEnabled').onchange=e=>{lock.enabled=e.target.checked;save();};
+document.getElementById('themes').innerHTML=themes.map((t,i)=>'<button class="primary" style="flex:1" onclick="document.body.style.background=\''+t[1]+'\'">'+t[0]+'</button>').join('');
+render();toggleSide(false);
+if(lock.enabled&&lock.pattern.length){document.getElementById('lockScreen').classList.add('show');buildPattern(document.getElementById('patternGrid'),'lock');}
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
