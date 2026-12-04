@@ -117,11 +117,13 @@ async function printStatement(){
   let el=document.getElementById('modalContent');
   if(!el||!el.innerHTML.trim()) return alert('اعرض الكشف أولا - اضغط عرض الكشف');
   let html='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Tahoma;padding:16px}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}th{background:#0a1440;color:#ffd700}</style></head><body><h2>حساباتي - الجرب - كشف حساب</h2>'+el.innerHTML+'</body></html>';
-  // 1) طباعة أصلية أولا - تفتح ورقة طباعة الهاتف مباشرة (Capawesome Printer)
+  let status=[];
+  // 1) طباعة أصلية - تفتح ورقة طباعة الهاتف مباشرة
   try{
     let Pr=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Printer;
     if(Pr&&Pr.print){await Pr.print({content:html});return;}
-  }catch(e){console.log('printer err',e);}
+    else status.push('Printer غير موجود');
+  }catch(e){status.push('Printer فشل: '+e.message);}
   // 2) حفظ الملف في ملفات الهاتف
   let savedUri=null;
   try{
@@ -130,35 +132,65 @@ async function printStatement(){
       let name='kashf-'+new Date().toISOString().slice(0,10)+'-'+Date.now()+'.html';
       let r=await FS.writeFile({path:'Aljarb-App/'+name,data:html,directory:'DOCUMENTS',encoding:'utf8',recursive:true});
       if(r&&r.uri) savedUri=r.uri;
-    }
-  }catch(e){console.log('save err',e);}
-  // 3) مشاركة الملف - منها اختر طباعة أو حفظ PDF
+    } else status.push('Filesystem غير موجود');
+  }catch(e){status.push('حفظ فشل: '+e.message);}
+  // 3) فتح الملف في متصفح الهاتف - من المتصفح اختر طباعة، وورقة الطباعة تفتح
   if(savedUri){
+    try{
+      let Br=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;
+      if(Br&&Br.open){await Br.open({url:savedUri});return;}
+    }catch(e){status.push('Browser فشل: '+e.message);}
+    // 4) مشاركة الملف - منها اختر طباعة أو حفظ PDF
     try{
       let Sh=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
       if(Sh){await Sh.share({title:'كشف حساب الجرب',url:savedUri,dialogTitle:'اختر: طباعة أو حفظ PDF'});return;}
-    }catch(e){console.log(e);}
-    alert('تم حفظ الكشف في: ملفات الهاتف / Documents / Aljarb-App ✅\nافتحه من الملفات واختر طباعة');
+    }catch(e){status.push('Share فشل: '+e.message);}
+    alert('تم حفظ الكشف في: ملفات الهاتف / Documents / Aljarb-App ✅\nافتحه من الملفات واختر طباعة\n\nالتشخيص: '+status.join(' | '));
     return;
   }
-  let w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(function(){w.print();},500);
+  alert('تعذر فتح الطباعة - التشخيص: '+status.join(' | ')+'\n\nجرب: تأكد أنك ثبّت آخر APK من v18');
 }
 async function backup(){let data=JSON.stringify({accs,txs},null,2);try{let FS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;if(FS){await FS.writeFile({path:'Aljarb-App/backup-'+new Date().toISOString().slice(0,10)+'.json',data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});alert('تم حفظ النسخة في Documents/Aljarb-App ✅');return;}}catch(e){}let b=new Blob([data],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Aljarb-backup.json';a.click();}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);accs=d.accs||accs;txs=d.txs||txs;save();render();alert('تم استعادة النسخة ✅');}catch(err){alert('ملف غير صحيح');}};r.readAsText(f);}
 function buildPattern(el,mode){
-el.innerHTML='';el.style.position='relative';
-let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','200');svg.setAttribute('height','200');el.appendChild(svg);
-let line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('fill','none');line.setAttribute('stroke','#ffd700');line.setAttribute('stroke-width','5');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');svg.appendChild(line);
-for(let i=0;i<9;i++){let d=document.createElement('i');d.dataset.i=i;el.appendChild(d);}
-let seq=[],drawing=false;let dots=el.querySelectorAll('i');
-function center(i){let r=dots[i].getBoundingClientRect();let c=el.getBoundingClientRect();return (r.left-c.left+r.width/2)+','+(r.top-c.top+r.height/2);}
-function draw(){line.setAttribute('points',seq.map(center).join(' '));}
-function add(i){if(seq.includes(i))return;seq.push(i);dots[i].style.background='#ffd700';dots[i].style.borderColor='#b8860b';draw();}
-function hit(x,y){for(let i=0;i<9;i++){let r=dots[i].getBoundingClientRect();if(x>=r.left-12&&x<=r.right+12&&y>=r.top-12&&y<=r.bottom+12)return i;}return -1;}
-function reset(){seq=[];dots.forEach(d=>{d.style.background='#ddd';d.style.borderColor='#999';});line.setAttribute('points','');}
-el.addEventListener('pointerdown',e=>{drawing=true;/* no capture - يخلي اللمس حر */let i=hit(e.clientX,e.clientY);if(i>=0)add(i);});
-el.addEventListener('pointermove',e=>{if(!drawing)return;let i=hit(e.clientX,e.clientY);if(i>=0)add(i);});
-el.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(seq.length>=4){let cur=seq.join('-');if(mode=='lock'){if(cur==lock.pattern.join('-')){document.getElementById('lockScreen').classList.remove('show');}else{document.getElementById('lockMsg').textContent='النمط غير صحيح - اعد الرسم';reset();}}else{if(!window._first){window._first=cur;alert('النمط الاول تم - اعد رسم نفس النمط للتاكيد');reset();}else if(cur==window._first){lock.pattern=cur.split('-');lock.enabled=true;document.getElementById('lockEnabled').checked=true;save();alert('تم تعيين النمط المتصل - الان عند فتح التطبيق ستظهر شاشة القفل');window._first=null;reset();}else{alert('النمط غير مطابق');window._first=null;reset();}}}else reset();});
+  el.innerHTML='';el.style.position='relative';
+  let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 200 200');svg.setAttribute('preserveAspectRatio','none');
+  svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+  el.appendChild(svg);
+  let line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+  line.setAttribute('fill','none');line.setAttribute('stroke','#ffd700');line.setAttribute('stroke-width','6');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');
+  svg.appendChild(line);
+  for(let i=0;i<9;i++){let d=document.createElement('i');d.dataset.i=i;el.appendChild(d);}
+  let seq=[],drawing=false;let dots=el.querySelectorAll('i');
+  // مراكز ثابتة - لا تعتمد على مكان النقاط في الشاشة، عشان تشتغل حتى لو القفل مخفي
+  function center(i){let col=i%3,row=Math.floor(i/3);return (30+col*70)+','+(30+row*70);}
+  function draw(extra){let pts=seq.map(center);if(extra)pts.push(extra);line.setAttribute('points',pts.join(' '));}
+  function add(i){if(seq.includes(i))return;seq.push(i);dots[i].style.background='#ffd700';dots[i].style.borderColor='#b8860b';draw();}
+  function hit(x,y){
+    // نحسب من مكان الشبكة نفسها، مو من مكان النقطة
+    let r=el.getBoundingClientRect();
+    let cx=(x-r.left)/r.width*200, cy=(y-r.top)/r.height*200;
+    for(let i=0;i<9;i++){let col=i%3,row=Math.floor(i/3);let px=30+col*70, py=30+row*70;if(Math.abs(cx-px)<32&&Math.abs(cy-py)<32) return i;}
+    return -1;
+  }
+  function reset(){seq=[];dots.forEach(d=>{d.style.background='#ddd';d.style.borderColor='#999';});line.setAttribute('points','');}
+  el.addEventListener('pointerdown',e=>{drawing=true;let i=hit(e.clientX,e.clientY);if(i>=0)add(i);});
+  el.addEventListener('pointermove',e=>{
+    if(!drawing)return;
+    let i=hit(e.clientX,e.clientY);if(i>=0)add(i);
+    // خط حي يتبع إصبعك حتى قبل ما توصل للنقطة التالية
+    let r=el.getBoundingClientRect();let cx=(e.clientX-r.left)/r.width*200, cy=(e.clientY-r.top)/r.height*200;
+    draw(cx+','+cy);
+  });
+  el.addEventListener('pointerup',()=>{
+    if(!drawing)return;drawing=false;draw();
+    if(seq.length>=4){
+      let cur=seq.join('-');
+      if(mode=='lock'){if(cur==lock.pattern.join('-')){document.getElementById('lockScreen').classList.remove('show');}else{document.getElementById('lockMsg').textContent='النمط غير صحيح - أعد الرسم';reset();}}
+      else{if(!window._first){window._first=cur;alert('النمط الأول تم - أعد رسم نفس النمط للتأكيد');reset();}else if(cur==window._first){lock.pattern=cur.split('-');lock.enabled=true;document.getElementById('lockEnabled').checked=true;save();alert('تم تعيين النمط المتصل - الآن عند فتح التطبيق ستظهر شاشة القفل');window._first=null;reset();}else{alert('النمط غير مطابق');window._first=null;reset();}}
+    } else reset();
+  });
 }
 function setPatternMode(){document.getElementById('patternSet').style.display='block';window._first=null;buildPattern(document.getElementById('patternSetGrid'),'set');}
 function resetLock(){if(confirm('مسح القفل؟')){lock={enabled:false,pattern:[]};save();document.getElementById('lockScreen').classList.remove('show');}}
