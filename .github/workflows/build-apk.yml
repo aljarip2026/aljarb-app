@@ -9,7 +9,6 @@ jobs:
         with: { node-version: '20' }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - uses: android-actions/setup-android@v3
       - run: rm -rf android www
       - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 typescript
       - run: mkdir -p www && cp index.html www/ && cp -r css js www/ && cp manifest.json www/ || true
