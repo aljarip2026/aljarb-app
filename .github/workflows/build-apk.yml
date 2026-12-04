@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - run: rm -rf android www
-      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 typescript
-      - run: mkdir -p www && cp index.html www/ && cp -r css js www/ && cp manifest.json www/ || true
+      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 typescript
+      - run: mkdir -p www && cp index.html www/ && cp -r css js www/ && cp manifest.json icon.png background.png www/ || true
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
