@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - run: rm -rf android www
-      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capacitor-community/print@6.0.0 @capacitor/assets@3.0.1 typescript
-      - run: mkdir -p www assets && cp index-v2.html www/index.html && cp -r css js www/ && cp manifest.json www/ && cp assets-icon.png assets/icon.png && cp assets-icon.png assets/splash.png && cp assets-icon.png www/icon.png && cp assets-icon.png www/background.png
+      - run: npm install @capacitor/core@6.2.2 @capacitor/cli@6.2.2 @capacitor/android@6.2.2 @capacitor/filesystem@6.0.2 @capacitor/share@6.0.2 @capacitor/assets@3.0.1 typescript
+      - run: mkdir -p www assets && cp index.html www/index.html || cp index-v2.html www/index.html; cp -r css js www/ && cp manifest.json www/ || true; cp assets-icon.png assets/icon.png; cp assets-icon.png assets/splash.png; cp assets-icon.png www/icon.png; cp assets-icon.png www/background.png || true
       - run: npx cap add android
       - run: npx @capacitor/assets generate --android || true
       - run: npx cap sync android
